@@ -1,0 +1,24 @@
+name: Assemble uploaded files
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  assemble:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reassemble data and screenshots
+        run: |
+          mkdir -p data screenshots
+          cat assemble/csv_00 assemble/csv_01 assemble/csv_02 assemble/csv_03 assemble/csv_04 assemble/csv_05 | base64 -d | gunzip > data/online_retail_orders.csv
+          cat assemble/png1_00 assemble/png1_01 | base64 -d > screenshots/01_dashboard.png
+          cat assemble/png2_00 | base64 -d > screenshots/02_empty_state.png
+      - name: Commit results
+        run: |
+          git config user.name "habibaabdallaha5-pixel"
+          git config user.email "habibaabdallaha5-pixel@users.noreply.github.com"
+          rm -rf assemble .github/workflows/assemble.yml
+          git add -A
+          git commit -m "Add data and screenshots"
+          git push
