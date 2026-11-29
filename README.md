@@ -3,7 +3,9 @@
 Interactive Streamlit dashboard for a UK-based online gift retailer (Dec 2010 to Dec 2011).
 BIDM Section 5, Assignment 3.
 
-**Live URL:** _to be added after deployment (Streamlit Community Cloud)_
+**Live URL:** https://bidm-bi-app-gqdattzegg7dnw6zckq6jm.streamlit.app/
+
+**Repo:** https://github.com/habibaabdallaha5-pixel/bidm-bi-app
 
 ![Dashboard](screenshots/01_dashboard.png)
 
